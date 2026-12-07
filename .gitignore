@@ -1,0 +1,19 @@
+# Build outputs
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+
+# User-specific files
+*.user
+*.suo
+.vs/
+
+# Secrets / local config
+.env
+appsettings.Development.json
+appsettings.Local.json
+
+# OS files
+Thumbs.db
+.DS_Store

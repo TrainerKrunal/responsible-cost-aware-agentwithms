@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <!-- Agent Framework / MEAI mark a few APIs as experimental; silence them for the training demos -->
+    <NoWarn>$(NoWarn);MEAI001;MAAI001;MCPEXP001;MCPEXP002;OPENAI001</NoWarn>
+  </PropertyGroup>
+</Project>

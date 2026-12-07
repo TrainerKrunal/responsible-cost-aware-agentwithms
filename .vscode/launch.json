@@ -1,0 +1,64 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug: MCP server",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "Build all",
+      "program": "${workspaceFolder}/src/SupportDesk.McpServer/bin/Debug/net10.0/SupportDesk.McpServer.dll",
+      "cwd": "${workspaceFolder}/src/SupportDesk.McpServer",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Debug: SupportDesk API",
+      "type": "coreclr",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/SupportDesk.Api/bin/Debug/net10.0/SupportDesk.Api.dll",
+      "cwd": "${workspaceFolder}/src/SupportDesk.Api",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Debug: TokenLab",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "Build all",
+      "program": "${workspaceFolder}/src/03-TokenLab/bin/Debug/net10.0/03-TokenLab.dll",
+      "args": [
+        "${input:demoNumber}"
+      ],
+      "cwd": "${workspaceFolder}/src/03-TokenLab",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Debug: AgentBasics",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "Build all",
+      "program": "${workspaceFolder}/src/02-AgentBasics/bin/Debug/net10.0/02-AgentBasics.dll",
+      "args": [
+        "${input:demoNumber}"
+      ],
+      "cwd": "${workspaceFolder}/src/02-AgentBasics",
+      "console": "integratedTerminal"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Debug: SupportDesk (both)",
+      "configurations": [
+        "Debug: MCP server",
+        "Debug: SupportDesk API"
+      ],
+      "stopAll": true
+    }
+  ],
+  "inputs": [
+    {
+      "id": "demoNumber",
+      "type": "promptString",
+      "description": "Demo number",
+      "default": "1"
+    }
+  ]
+}

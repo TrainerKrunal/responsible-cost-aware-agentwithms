@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/demos/">
+    <Project Path="src/00-ThreeWays/00-ThreeWays.csproj" />
+    <Project Path="src/01-MeaiBasics/01-MeaiBasics.csproj" />
+    <Project Path="src/02-AgentBasics/02-AgentBasics.csproj" />
+    <Project Path="src/03-TokenLab/03-TokenLab.csproj" />
+  </Folder>
+  <Folder Name="/supportdesk/">
+    <Project Path="src/SupportDesk.McpServer/SupportDesk.McpServer.csproj" />
+    <Project Path="src/SupportDesk.Api/SupportDesk.Api.csproj" />
+  </Folder>
+</Solution>

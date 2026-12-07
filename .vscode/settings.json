@@ -1,0 +1,9 @@
+{
+  // Connection settings come from Windows user environment variables (Step 2).
+
+  // Presentation-friendly sizes for the projector
+  "editor.fontSize": 18,
+  "terminal.integrated.fontSize": 18,
+  "window.zoomLevel": 1,
+  "dotnet.defaultSolution": "DotNetAI-Session.slnx"
+}

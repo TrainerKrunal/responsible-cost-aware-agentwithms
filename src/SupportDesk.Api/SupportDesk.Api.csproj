@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <Import Project="..\Shared\AI.props" />
+  <PropertyGroup>
+    <RootNamespace>SupportDesk.Api</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Agents.AI" Version="1.*" />
+    <PackageReference Include="ModelContextProtocol" Version="*" />
+  </ItemGroup>
+</Project>

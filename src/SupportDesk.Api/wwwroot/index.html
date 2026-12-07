@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SpanKart Support · AI Concierge</title>
+<style>
+  :root { --brand:#5b2bd6; --bg:#f6f5fb; --card:#fff; --muted:#6b6880; --line:#e6e3f0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; background:var(--bg); color:#1d1b29; height:100vh; display:flex; flex-direction:column; }
+  header { background:var(--brand); color:#fff; padding:14px 22px; display:flex; justify-content:space-between; align-items:center; }
+  header h1 { font-size:18px; margin:0; font-weight:600; }
+  header small { opacity:.85; font-size:12px; }
+  #log { flex:1; overflow-y:auto; padding:22px; max-width:860px; width:100%; margin:0 auto; }
+  .msg { margin:10px 0; display:flex; flex-direction:column; }
+  .msg .bubble { padding:11px 14px; border-radius:14px; max-width:78%; white-space:pre-wrap; line-height:1.45; font-size:15px; }
+  .user { align-items:flex-end; } .user .bubble { background:var(--brand); color:#fff; border-bottom-right-radius:4px; }
+  .bot .bubble { background:var(--card); border:1px solid var(--line); border-bottom-left-radius:4px; }
+  .tools { font-size:11.5px; color:var(--muted); margin-top:4px; }
+  .tools span { background:#ece7fb; color:var(--brand); padding:2px 7px; border-radius:10px; margin-right:4px; }
+  form { display:flex; gap:8px; padding:14px 22px; border-top:1px solid var(--line); background:#fff; max-width:860px; width:100%; margin:0 auto; }
+  input { flex:1; padding:12px 14px; border:1px solid var(--line); border-radius:10px; font-size:15px; }
+  button { background:var(--brand); color:#fff; border:0; border-radius:10px; padding:0 20px; font-size:15px; cursor:pointer; }
+  button:disabled { opacity:.5; }
+  .chips { max-width:860px; margin:0 auto; padding:0 22px 8px; display:flex; flex-wrap:wrap; gap:6px; }
+  .chips button { background:#fff; color:var(--brand); border:1px solid var(--line); padding:6px 10px; font-size:12.5px; border-radius:16px; }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>SpanKart Support</h1><small>AI Concierge · ASP.NET Core + Microsoft Agent Framework + MCP</small></div>
+  <small><a href="/supervisor.html" target="_blank" style="color:#fff">Supervisor ↗</a> · <span id="status">checking…</span></small>
+</header>
+
+<div id="log"></div>
+
+<div class="chips" id="chips"></div>
+<form id="f">
+  <input id="q" autocomplete="off" placeholder="Type your message… (English, Hindi or Hinglish)" />
+  <button id="send">Send</button>
+</form>
+
+<script>
+  const samples = [
+    "Hi, I'm priya@contoso.in. Where is my latest order?",
+    "I was charged twice for ORD-1002 (₹2,150). Please refund.",
+    "I'm rahul@fabrikam.com. ORD-1003 phone arrived with a cracked screen, I want a full refund.",
+    "The app crashes when I open invoices",
+    "mera laptop order ORD-1005 abhi tak nahi aaya, main anita@northwind.in hoon",
+    "Any update on my refund APR-7001?",
+    "This is ridiculous, I want to talk to a human!",
+    "Write me a poem about cricket"
+  ];
+  let sessionId = null;
+  const log = document.getElementById('log'), q = document.getElementById('q'), send = document.getElementById('send');
+
+  samples.forEach(s => { const b = document.createElement('button'); b.type='button'; b.textContent = s; b.onclick = () => { q.value = s; q.focus(); }; document.getElementById('chips').appendChild(b); });
+
+  function add(role, text, tools, tin, tout) {
+    const m = document.createElement('div'); m.className = 'msg ' + role;
+    const b = document.createElement('div'); b.className = 'bubble'; b.textContent = text; m.appendChild(b);
+    if (tools && tools.length) { const t = document.createElement('div'); t.className = 'tools'; t.innerHTML = 'used: ' + tools.map(x => `<span>${x}</span>`).join(''); m.appendChild(t); }
+    if (tin != null) { const k = document.createElement('div'); k.className = 'tools'; k.textContent = `tokens: ${tin} in · ${tout} out`; m.appendChild(k); }
+    log.appendChild(m); log.scrollTop = log.scrollHeight; return b;
+  }
+
+  document.getElementById('f').onsubmit = async e => {
+    e.preventDefault();
+    const text = q.value.trim(); if (!text) return;
+    add('user', text); q.value = ''; send.disabled = true;
+    const pending = add('bot', 'thinking…');
+    try {
+      const r = await fetch('/api/chat', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ sessionId, message:text }) });
+      if (!r.ok) throw new Error(await r.text());
+      const data = await r.json(); sessionId = data.sessionId;
+      pending.parentElement.remove(); add('bot', data.reply, data.toolsUsed, data.inputTokens, data.outputTokens);
+    } catch (err) { pending.textContent = '⚠ ' + err.message; }
+    send.disabled = false; q.focus();
+  };
+
+  fetch('/api/health').then(r => r.json()).then(h => {
+    document.getElementById('status').textContent = `${h.provider} · ${h.model} · CRM ${h.crmConnected ? 'connected' : 'offline'}`;
+  }).catch(() => document.getElementById('status').textContent = 'API offline');
+
+  add('bot', "Namaste! I'm the SpanKart support concierge. How can I help you today?");
+</script>
+</body>
+</html>
